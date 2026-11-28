@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<robot name="final_urdf" xmlns:xacro="http://www.ros.org/wiki/xacro" >
+
+<transmission name="base_limb01_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="base_limb01">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="base_limb01_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="limb01_limb02_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="limb01_limb02">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="limb01_limb02_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="limb02_limb03_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="limb02_limb03">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="limb02_limb03_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+<transmission name="limb03_limb04_tran">
+  <type>transmission_interface/SimpleTransmission</type>
+  <joint name="limb03_limb04">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+  </joint>
+  <actuator name="limb03_limb04_actr">
+    <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+    <mechanicalReduction>1</mechanicalReduction>
+  </actuator>
+</transmission>
+
+</robot>

@@ -1,0 +1,12 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.xacro text eol=lf
+*.urdf text eol=lf
+*.gif binary
+*.png binary
+*.pdf binary
+*.stl binary
+*.step binary
+*.f3d binary
+*.jpg binary

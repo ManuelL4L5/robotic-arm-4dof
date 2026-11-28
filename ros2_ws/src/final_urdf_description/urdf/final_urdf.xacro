@@ -1,0 +1,142 @@
+<?xml version="1.0" ?>
+<robot name="final_urdf" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find final_urdf_description)/urdf/materials.xacro" />
+<xacro:include filename="$(find final_urdf_description)/urdf/final_urdf.trans" />
+<xacro:include filename="$(find final_urdf_description)/urdf/final_urdf.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.0007725408534476231 -3.8654796249204535e-07 0.038290471341133614" rpy="0 0 0"/>
+    <mass value="1.876965816309381"/>
+    <inertia ixx="0.006591" iyy="0.006522" izz="0.008414" ixy="0.0" iyz="-0.0" ixz="2.4e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="limb01_1">
+  <inertial>
+    <origin xyz="-0.018804408779047925 6.749775929798431e-06 0.07511857406218651" rpy="0 0 0"/>
+    <mass value="1.2362903659419469"/>
+    <inertia ixx="0.003017" iyy="0.0072" izz="0.005426" ixy="1e-06" iyz="-0.0" ixz="0.001099"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 -0.0 -0.1244" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/limb01_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 -0.0 -0.1244" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/limb01_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="limb02_1">
+  <inertial>
+    <origin xyz="-0.0074204349030175115 -1.4774065398512389e-05 0.16604291503728028" rpy="0 0 0"/>
+    <mass value="8.03818131004154"/>
+    <inertia ixx="0.080785" iyy="0.084959" izz="0.012189" ixy="1e-06" iyz="1e-05" ixz="0.0015"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.079 -0.0 -0.24125" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/limb02_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.079 -0.0 -0.24125" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/limb02_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="limb03_1">
+  <inertial>
+    <origin xyz="-0.03201059371262439 -2.9555196018443983e-05 0.08864091752726244" rpy="0 0 0"/>
+    <mass value="0.6201188613402799"/>
+    <inertia ixx="0.003591" iyy="0.003595" izz="0.0005" ixy="-0.0" iyz="1e-06" ixz="0.000107"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0182 1.8e-05 -0.485082" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/limb03_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0182 1.8e-05 -0.485082" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/limb03_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="limb04_1">
+  <inertial>
+    <origin xyz="-0.001489447108324396 -0.006401325588668324 0.026331987002454094" rpy="0 0 0"/>
+    <mass value="0.7373758669336614"/>
+    <inertia ixx="0.000901" iyy="0.001009" izz="0.000392" ixy="-1.6e-05" iyz="9.2e-05" ixz="2.1e-05"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.052204 8.7e-05 -0.697482" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/limb04_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.052204 8.7e-05 -0.697482" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find final_urdf_description)/meshes/limb04_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="base_limb01" type="continuous">
+  <origin xyz="0.0 0.0 0.1244" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="limb01_1"/>
+  <axis xyz="0.0 0.0 -1.0"/>
+</joint>
+
+<joint name="limb01_limb02" type="revolute">
+  <origin xyz="0.079 0.0 0.11685" rpy="0 0 0"/>
+  <parent link="limb01_1"/>
+  <child link="limb02_1"/>
+  <axis xyz="1.0 0.0 -0.0"/>
+  <limit upper="1.658063" lower="0.0" effort="100" velocity="100"/>
+</joint>
+
+<joint name="limb02_limb03" type="revolute">
+  <origin xyz="-0.0972 -1.8e-05 0.243832" rpy="0 0 0"/>
+  <parent link="limb02_1"/>
+  <child link="limb03_1"/>
+  <axis xyz="-1.0 0.0 0.0"/>
+  <limit upper="2.443461" lower="-2.443461" effort="100" velocity="100"/>
+</joint>
+
+<joint name="limb03_limb04" type="continuous">
+  <origin xyz="-0.034004 -6.9e-05 0.2124" rpy="0 0 0"/>
+  <parent link="limb03_1"/>
+  <child link="limb04_1"/>
+  <axis xyz="-0.0 0.000306 -1.0"/>
+</joint>
+
+</robot>
