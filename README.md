@@ -8,18 +8,19 @@
   <img src="docs/img/rviz.jpg" height="300" alt="The URDF model in RViz">
 </p>
 
-A 4-degree-of-freedom serial robotic arm with a gripper, designed and built from scratch: custom 3D-printed
-mechanics with gear reductions, stepper actuation with absolute magnetic encoders, joint-level control on an
+A 4-degree-of-freedom serial robotic arm with a gripper: 3D-printed mechanics with planetary gear reductions,
+stepper actuation with absolute magnetic encoders, joint-level control on an
 **ESP32-S3**, and a **ROS 2** layer on a Raspberry Pi that solves the kinematics and plays Cartesian
 pick-and-place trajectories. Developed for the *Fundamentos de Robótica* course at UTEC (Lima, Peru).
 
-**What I did:** mechanical design in Fusion 360, 3D printing and assembly, electronics, the ESP32-S3 firmware,
-the ROS 2 bridge, the kinematics and the trajectory node.
+**What I did:** mechanical design of the arm in Fusion 360 (the planetary gearboxes are adapted from an existing
+design, see [Credits](#credits)), 3D printing and assembly, electronics, the ESP32-S3 firmware, the ROS 2 bridge,
+the kinematics and the trajectory node.
 
 ## Highlights
 
-- **Mechanics:** 4 revolute joints (base yaw, shoulder, elbow, wrist roll) plus a servo-driven gripper; printed
-  gearboxes between each stepper and its joint. Link lengths 223 / 305 / 244 mm, reach ≈ 0.55 m.
+- **Mechanics:** 4 revolute joints (base yaw, shoulder, elbow, wrist roll) plus a servo-driven gripper; a printed
+  planetary gearbox between each stepper and its joint. Link lengths 223 / 305 / 244 mm, reach ≈ 0.55 m.
 - **Actuation and sensing:** 4 NEMA 17 steppers on STEP/DIR drivers, 4 12-bit absolute magnetic encoders read by a
   PSoC and streamed to the ESP32-S3 over UART.
 - **Firmware (ESP32-S3):** per-joint position loop, multi-turn encoder counting in software, step pulses from the
@@ -128,6 +129,11 @@ included. It is a course prototype, so:
 - the RViz config was copied from another project, and the inertias exported from the CAD are not tuned for Gazebo;
   `gazebo.launch.py` comes from the CAD exporter and targets Gazebo Classic (ROS 2 Humble or older).
 
+## Credits
+
+The 3D-printed planetary gearboxes are based on a design published on YouTube, which I modified to fit this arm.
+That design belongs to its original author and is not covered by this repository's license.
+
 ## License
 
-[MIT](LICENSE) © 2026 Manuel Salazar
+[MIT](LICENSE) © 2026 Manuel Salazar, except for the original gearbox design (see [Credits](#credits)).

@@ -8,8 +8,8 @@
   <img src="docs/img/rviz.jpg" height="300" alt="El modelo URDF en RViz">
 </p>
 
-Brazo robótico serie de 4 grados de libertad con gripper, diseñado y construido desde cero:
-- mecánica propia impresa en 3D, con reductores;
+Brazo robótico serie de 4 grados de libertad con gripper:
+- mecánica impresa en 3D, con reductores planetarios;
 - motores paso a paso con encoders magnéticos absolutos;
 - control por articulación en un **ESP32-S3**;
 - una capa **ROS 2** en una Raspberry Pi que resuelve la cinemática y ejecuta trayectorias cartesianas de pick and
@@ -17,13 +17,14 @@ Brazo robótico serie de 4 grados de libertad con gripper, diseñado y construid
 
 Desarrollado para el curso *Fundamentos de Robótica* de la UTEC (Lima, Perú).
 
-**Lo que hice:** el diseño mecánico en Fusion 360, la impresión 3D y el ensamblaje, la electrónica, el firmware del
-ESP32-S3, el puente con ROS 2, la cinemática y el nodo de trayectorias.
+**Lo que hice:** el diseño mecánico del brazo en Fusion 360 (los reductores planetarios están adaptados de un diseño
+existente, ver [Créditos](#créditos)), la impresión 3D y el ensamblaje, la electrónica, el firmware del ESP32-S3, el
+puente con ROS 2, la cinemática y el nodo de trayectorias.
 
 ## Lo principal
 
 - **Mecánica:** 4 articulaciones de revolución (giro de la base, hombro, codo y giro de la muñeca) más un gripper con
-  servo, y reductores impresos entre cada motor y su articulación. Eslabones de 223, 305 y 244 mm, con un alcance
+  servo, y un reductor planetario impreso entre cada motor y su articulación. Eslabones de 223, 305 y 244 mm, con un alcance
   de ≈ 0,55 m.
 - **Actuadores y sensores:** 4 motores NEMA 17 con drivers STEP/DIR y 4 encoders magnéticos absolutos de 12 bits. Los
   lee un PSoC, que se los manda al ESP32-S3 por UART.
@@ -132,6 +133,11 @@ incluido. Es un prototipo de curso, así que:
   ajustadas para Gazebo. `gazebo.launch.py` viene del exportador del CAD y es para Gazebo Classic (ROS 2 Humble o
   anterior).
 
+## Créditos
+
+Los reductores planetarios impresos están basados en un diseño publicado en YouTube, que modifiqué para este brazo.
+Ese diseño es de su autor original y no lo cubre la licencia de este repositorio.
+
 ## Licencia
 
-[MIT](LICENSE) © 2026 Manuel Salazar
+[MIT](LICENSE) © 2026 Manuel Salazar, salvo el diseño original del reductor (ver [Créditos](#créditos)).
