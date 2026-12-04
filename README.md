@@ -17,6 +17,9 @@ pick-and-place trajectories. Developed for the *Fundamentos de Robótica* course
 design, see [Credits](#credits)), 3D printing and assembly, electronics, the ESP32-S3 firmware, the ROS 2 bridge,
 the kinematics and the trajectory node.
 
+<p align="center"><img src="docs/img/fair_2025.jpg" width="85%" alt="The arm at the UTEC project fair, with its URDF model in RViz"></p>
+<p align="center"><sub>At the UTEC project fair (December 2025), where it won third place. Right: the URDF model in RViz.</sub></p>
+
 ## Highlights
 
 - **Mechanics:** 4 revolute joints (base yaw, shoulder, elbow, wrist roll) plus a servo-driven gripper; a printed

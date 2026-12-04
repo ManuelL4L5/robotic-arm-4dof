@@ -21,6 +21,9 @@ Desarrollado para el curso *Fundamentos de Robótica* de la UTEC (Lima, Perú).
 existente, ver [Créditos](#créditos)), la impresión 3D y el ensamblaje, la electrónica, el firmware del ESP32-S3, el
 puente con ROS 2, la cinemática y el nodo de trayectorias.
 
+<p align="center"><img src="docs/img/fair_2025.jpg" width="85%" alt="El brazo en la feria de proyectos de la UTEC, con su modelo URDF en RViz"></p>
+<p align="center"><sub>En la feria de proyectos de la UTEC (diciembre de 2025), donde obtuvo el tercer puesto. A la derecha, el modelo URDF en RViz.</sub></p>
+
 ## Lo principal
 
 - **Mecánica:** 4 articulaciones de revolución (giro de la base, hombro, codo y giro de la muñeca) más un gripper con
